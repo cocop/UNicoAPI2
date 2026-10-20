@@ -35,26 +35,10 @@ namespace UNicoAPI2.VideoService.Converter.VideoPage
             return result;
         }
 
-        public static VideoInfo VideoInfo(Context Context, APIs.html.video_page.Response.Rootobject.Data.Response.Series.Video.Item Response)
-        {
-            if (Response == null)
-            {
-                return null;
-            }
-
-            return new VideoInfo(Response.id)
-            {
-                Title = Response.title,
-                ID = Response.id,
-                User = ToUser(Context, Response.owner),
-                Thumbnail = new Picture(Response.thumbnail.url, Context.CookieContainer),
-            };
-        }
-
-        public static User.User ToUser(Context Context, APIs.html.video_page.Response.Rootobject.Data.Response.Series.Video.Item.Owner Response)
+        public static User.User ToUser(Context Context, APIs.html.video_page.Response.Owner Response)
         {
             var user = Context.IDContainer.GetUser(Response?.id);
-            user.Name = Response?.name;
+            user.Name = Response?.nickname;
             user.Icon = new Picture(Response?.iconUrl, Context.CookieContainer);
             return user;
         }
@@ -86,7 +70,6 @@ namespace UNicoAPI2.VideoService.Converter.VideoPage
 
             result.Result.ComentCounter = Response.data.response.video.count.comment;
             result.Result.Description = Response.data.response.video.description;
-            result.Result.IsExternalPlay = Response.data.response.video.isEmbedPlayerAllowed;
             result.Result.Length = TimeSpan.FromSeconds(Response.data.response.video.duration);
             result.Result.MylistCounter = Response.data.response.video.count.mylist;
             result.Result.PostTime = DateTime.Parse(Response.data.response.video.registeredAt);
@@ -96,6 +79,7 @@ namespace UNicoAPI2.VideoService.Converter.VideoPage
             result.Result.LikeCounter = Response.data.response.video.count.like;
             result.Result.Thumbnail = new Picture(Response.data.response.video.thumbnail.url, Context.CookieContainer);
             result.Result.User = ToUser(Context, Response.data.response.owner);
+
             if (Response?.data.response.series != null)
             {
                 result.Result.Series = Context.IDContainer.GetSeries(Response.data.response.series.id.ToString());
@@ -107,15 +91,22 @@ namespace UNicoAPI2.VideoService.Converter.VideoPage
             return result;
         }
 
-        public static User.User ToUser(Context Context, APIs.html.video_page.Response.Rootobject.Data.Response.Owner Response)
+        public static VideoInfo VideoInfo(Context Context, APIs.html.video_page.Response.Video3 Response)
         {
-            var user = Context.IDContainer.GetUser(Response?.id.ToString());
-            user.Name = Response?.nickname;
-            user.Icon = new Picture(Response?.iconUrl, Context.CookieContainer);
-            return user;
+            if (Response == null)
+            {
+                return null;
+            }
+
+            return new VideoInfo(Response.id)
+            {
+                Title = Response.title,
+                ID = Response.id,
+                Thumbnail = new Picture(Response.thumbnail.url, Context.CookieContainer),
+            };
         }
 
-        private static Tag[] ToTags(APIs.html.video_page.Response.Rootobject.Data.Response.Tag Response)
+        private static Tag[] ToTags(APIs.html.video_page.Response.Tag Response)
         {
             var result = new Tag[Response.items.Length];
 
@@ -123,7 +114,6 @@ namespace UNicoAPI2.VideoService.Converter.VideoPage
             {
                 result[i] = new Tag()
                 {
-                    IsCategory = Response.items[i].isCategory,
                     IsLock = Response.items[i].isLocked,
                     Name = Response.items[i].name,
                 };

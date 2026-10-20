@@ -108,7 +108,7 @@ namespace UNicoAPI2.VideoService.Video
                     CookieContainer = context.CookieContainer,
                     videoId = target.ID,
                     actionTrackId = htmlCache.Value.data.response.client.watchTrackId,
-                    domand = htmlCache.Value.data.response.media.domand,
+                    media = htmlCache.Value.data.response.media,
                 });
 
                 {

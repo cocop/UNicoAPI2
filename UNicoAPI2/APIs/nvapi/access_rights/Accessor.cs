@@ -3,8 +3,9 @@ using System.IO;
 using System.Net;
 using System.Runtime.Serialization.Json;
 using System.Threading.Tasks;
+using UNicoAPI2.APIs.html.video_page.Response;
 using UNicoAPI2.Connect;
-using static UNicoAPI2.APIs.html.video_page.Response.Rootobject.Data.Response.Media;
+using static UNicoAPI2.APIs.html.video_page.Response.Media;
 
 namespace UNicoAPI2.APIs.nvapi.access_rights
 {
@@ -13,7 +14,7 @@ namespace UNicoAPI2.APIs.nvapi.access_rights
         public CookieContainer CookieContainer { get; set; }
         public string videoId { get; set; }
         public string actionTrackId { get; set; }
-        public Domand domand { get; set; }
+        public Media media { get; set; }
 
         HttpWebRequest request;
 
@@ -22,7 +23,7 @@ namespace UNicoAPI2.APIs.nvapi.access_rights
             var result = new List<string[]>();
             string selected_audio = null;
 
-            foreach (var audio in domand.audios)
+            foreach (var audio in media.domand.audios)
             {
                 if (audio.isAvailable)
                 {
@@ -32,7 +33,7 @@ namespace UNicoAPI2.APIs.nvapi.access_rights
             }
 
 
-            foreach(var video in domand.videos)
+            foreach(var video in media.domand.videos)
             {
                 if (!video.isAvailable)
                 {
@@ -73,7 +74,7 @@ namespace UNicoAPI2.APIs.nvapi.access_rights
             request.Headers["X-Frontend-Id"] = "6";
             request.Headers["X-Frontend-Version"] = "0";
             request.Headers["X-Request-With"] = "https://www.nicovideo.jp";
-            request.Headers["X-Access-Right-Key"] = domand.accessRightKey;
+            request.Headers["X-Access-Right-Key"] = media.domand.accessRightKey;
             request.Headers["Content-Length"] = DataLength.ToString();
             request.Headers["User-Agent"] = "UNicoAPI2 (https://github.com/cocop/UNicoAPI2)";
 
