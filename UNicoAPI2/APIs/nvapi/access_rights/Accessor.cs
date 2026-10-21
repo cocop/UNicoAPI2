@@ -23,7 +23,7 @@ namespace UNicoAPI2.APIs.nvapi.access_rights
             var result = new List<string[]>();
             string selected_audio = null;
 
-            foreach (var audio in media.domand.audios)
+            foreach (var audio in media.contents.audios)
             {
                 if (audio.isAvailable)
                 {
@@ -33,7 +33,7 @@ namespace UNicoAPI2.APIs.nvapi.access_rights
             }
 
 
-            foreach(var video in media.domand.videos)
+            foreach(var video in media.contents.videos)
             {
                 if (!video.isAvailable)
                 {
@@ -74,7 +74,7 @@ namespace UNicoAPI2.APIs.nvapi.access_rights
             request.Headers["X-Frontend-Id"] = "6";
             request.Headers["X-Frontend-Version"] = "0";
             request.Headers["X-Request-With"] = "https://www.nicovideo.jp";
-            request.Headers["X-Access-Right-Key"] = media.domand.accessRightKey;
+            request.Headers["X-Access-Right-Key"] = media.accessRightKey;
             request.Headers["Content-Length"] = DataLength.ToString();
             request.Headers["User-Agent"] = "UNicoAPI2 (https://github.com/cocop/UNicoAPI2)";
 

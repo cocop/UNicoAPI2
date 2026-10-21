@@ -1,5 +1,3 @@
-
-using System;
 using System.Runtime.Serialization;
 
 namespace UNicoAPI2.APIs.html.video_page.Response
@@ -59,11 +57,11 @@ namespace UNicoAPI2.APIs.html.video_page.Response
         public string uploadDate { get; set; }
         public string embedUrl { get; set; }
         public Interactionstatistic[] interactionStatistic { get; set; }
+        public int commentCount { get; set; }
         public Thumbnail[] thumbnail { get; set; }
         public string[] thumbnailUrl { get; set; }
         public bool requiresSubscription { get; set; }
         public bool isAccessibleForFree { get; set; }
-        public int commentCount { get; set; }
         public string keywords { get; set; }
         public string genre { get; set; }
         public string playerType { get; set; }
@@ -83,6 +81,7 @@ namespace UNicoAPI2.APIs.html.video_page.Response
         public string type { get; set; }
         public string name { get; set; }
         public string description { get; set; }
+        public string image { get; set; }
         public string url { get; set; }
     }
 
@@ -131,45 +130,38 @@ namespace UNicoAPI2.APIs.html.video_page.Response
         public string content_type { get; set; }
     }
 
+    [DataContract]
     public class Response
     {
-        public object ads { get; set; }
-        public Basevideo baseVideo { get; set; }
-        public object category { get; set; }
-        public object channel { get; set; }
-        public Client client { get; set; }
-        public Comment comment { get; set; }
-        public object community { get; set; }
-        public Easycomment easyComment { get; set; }
-        public External external { get; set; }
-        public Genre genre { get; set; }
-        public Marquee marquee { get; set; }
-        public Media media { get; set; }
-        public string okReason { get; set; }
-        public Owner owner { get; set; }
-        public Payment payment { get; set; }
-        public Pcwatchpage pcWatchPage { get; set; }
-        public Player player { get; set; }
-        public object ppv { get; set; }
-        public Ranking ranking { get; set; }
-        public Series series { get; set; }
-        public object smartphone { get; set; }
-        public System system { get; set; }
-        public Tag tag { get; set; }
-        public Video3 video { get; set; }
-        public Videoads videoAds { get; set; }
-        public object videoLive { get; set; }
-        public Viewer4 viewer { get; set; }
-        public Waku waku { get; set; }
+        [DataMember(Name = "$watchV4")]
+        public Watchv4 watchV4 { get; set; }
         public Pcweb pcweb { get; set; }
     }
 
-    public class Basevideo
+    public class Watchv4
     {
-        public object baseVideoId { get; set; }
-        public object contentType { get; set; }
-        public object title { get; set; }
-        public object thumbnail { get; set; }
+        public Data1 data { get; set; }
+    }
+
+    public class Data1
+    {
+        public string responseType { get; set; }
+        public Client client { get; set; }
+        public Comment comment { get; set; }
+        public Media media { get; set; }
+        public Player player { get; set; }
+        public Video1 video { get; set; }
+        public Genre genre { get; set; }
+        public Tags tags { get; set; }
+        public Lazy lazy { get; set; }
+        public System system { get; set; }
+        public Viewer1 viewer { get; set; }
+        public Videoads videoAds { get; set; }
+        public object videoLive { get; set; }
+        public Payment payment { get; set; }
+        public Basevideo baseVideo { get; set; }
+        public Metadata1 metadata { get; set; }
+        public string okReason { get; set; }
     }
 
     public class Client
@@ -181,30 +173,17 @@ namespace UNicoAPI2.APIs.html.video_page.Response
 
     public class Comment
     {
-        public Server server { get; set; }
-        public Keys keys { get; set; }
-        public Layer[] layers { get; set; }
         public Thread[] threads { get; set; }
+        public Layer[] layers { get; set; }
         public Ng ng { get; set; }
         public bool isAttentionRequired { get; set; }
         public Nvcomment nvComment { get; set; }
         public Assist assist { get; set; }
     }
 
-    public class Server
-    {
-        public string url { get; set; }
-    }
-
-    public class Keys
-    {
-        public string userKey { get; set; }
-    }
-
     public class Ng
     {
         public Ngscore ngScore { get; set; }
-        public object[] channel { get; set; }
         public object[] owner { get; set; }
         public Viewer viewer { get; set; }
     }
@@ -262,112 +241,69 @@ namespace UNicoAPI2.APIs.html.video_page.Response
         public int buttonDisplayOffsetSec { get; set; }
     }
 
-    public class Layer
-    {
-        public int index { get; set; }
-        public bool isTranslucent { get; set; }
-        public Threadid[] threadIds { get; set; }
-    }
-
-    public class Threadid
-    {
-        public int id { get; set; }
-        public int fork { get; set; }
-        public string forkLabel { get; set; }
-    }
-
     public class Thread
     {
         public int id { get; set; }
         public int fork { get; set; }
         public string forkLabel { get; set; }
         public string videoId { get; set; }
-        public bool isActive { get; set; }
-        public bool isDefaultPostTarget { get; set; }
-        public bool isEasyCommentPostTarget { get; set; }
-        public bool isLeafRequired { get; set; }
+        public bool isPostTarget { get; set; }
         public bool isOwnerThread { get; set; }
-        public bool isThreadkeyRequired { get; set; }
-        public object threadkey { get; set; }
         public bool is184Forced { get; set; }
-        public bool hasNicoscript { get; set; }
         public string label { get; set; }
-        public int postkeyStatus { get; set; }
-        public string server { get; set; }
+        public object postNgReason { get; set; }
+        public int syncBufferTime { get; set; }
     }
 
-    public class Easycomment
+    public class Layer
     {
-        public object[] phrases { get; set; }
+        public int index { get; set; }
+        public bool isTranslucent { get; set; }
+        public Component[] components { get; set; }
     }
 
-    public class External
+    public class Component
     {
-        public Commons commons { get; set; }
-        public Ichiba ichiba { get; set; }
-    }
-
-    public class Commons
-    {
-        public bool hasContentTree { get; set; }
-    }
-
-    public class Ichiba
-    {
-        public bool isEnabled { get; set; }
-    }
-
-    public class Genre
-    {
-        public string key { get; set; }
-        public string label { get; set; }
-        public bool isImmoral { get; set; }
-        public bool isDisabled { get; set; }
-        public bool isNotSet { get; set; }
-    }
-
-    public class Marquee
-    {
-        public bool isDisabled { get; set; }
-        public object tagRelatedLead { get; set; }
+        public int threadId { get; set; }
+        public int fork { get; set; }
+        public string forkLabel { get; set; }
     }
 
     public class Media
     {
-        public Domand domand { get; set; }
-        public object delivery { get; set; }
-        public object deliveryLegacy { get; set; }
+        public Contents contents { get; set; }
+        public bool isStoryboardAvailable { get; set; }
+        public string accessRightKey { get; set; }
+        public object hls { get; set; }
+        public Lowdatamode lowDataMode { get; set; }
     }
 
-    public class Domand
+    public class Contents
     {
         public Video[] videos { get; set; }
         public Audio[] audios { get; set; }
-        public bool isStoryboardAvailable { get; set; }
-        public string accessRightKey { get; set; }
     }
 
     public class Video
     {
         public string id { get; set; }
         public bool isAvailable { get; set; }
+        public int qualityLevel { get; set; }
         public string label { get; set; }
         public int bitRate { get; set; }
         public int width { get; set; }
         public int height { get; set; }
-        public int qualityLevel { get; set; }
-        public int recommendedHighestAudioQualityLevel { get; set; }
     }
 
     public class Audio
     {
         public string id { get; set; }
         public bool isAvailable { get; set; }
+        public int qualityLevel { get; set; }
         public int bitRate { get; set; }
         public int samplingRate { get; set; }
         public float integratedLoudness { get; set; }
         public float truePeak { get; set; }
-        public int qualityLevel { get; set; }
         public Loudnesscollection[] loudnessCollection { get; set; }
         public Label label { get; set; }
     }
@@ -384,89 +320,16 @@ namespace UNicoAPI2.APIs.html.video_page.Response
         public float value { get; set; }
     }
 
-    public class Owner
+    public class Lowdatamode
     {
-        public string id { get; set; }
-        public string nickname { get; set; }
-        public string iconUrl { get; set; }
-        public object channel { get; set; }
-        public object live { get; set; }
-        public bool isVideosPublic { get; set; }
-        public bool isMylistsPublic { get; set; }
-        public object videoLiveNotice { get; set; }
-        public Viewer1 viewer { get; set; }
-    }
-
-    public class Viewer1
-    {
-        public bool isFollowing { get; set; }
-    }
-
-    public class Payment
-    {
-        public Video1 video { get; set; }
-        public Preview preview { get; set; }
-    }
-
-    public class Video1
-    {
-        public bool isPpv { get; set; }
-        public bool isAdmission { get; set; }
-        public bool isContinuationBenefit { get; set; }
-        public bool isPremium { get; set; }
-        public string watchableUserType { get; set; }
-        public string commentableUserType { get; set; }
-        public string billingType { get; set; }
-    }
-
-    public class Preview
-    {
-        public Ppv ppv { get; set; }
-        public Admission admission { get; set; }
-        public Continuationbenefit continuationBenefit { get; set; }
-        public Premium premium { get; set; }
-    }
-
-    public class Ppv
-    {
-        public bool isEnabled { get; set; }
-    }
-
-    public class Admission
-    {
-        public bool isEnabled { get; set; }
-    }
-
-    public class Continuationbenefit
-    {
-        public bool isEnabled { get; set; }
-    }
-
-    public class Premium
-    {
-        public bool isEnabled { get; set; }
-    }
-
-    public class Pcwatchpage
-    {
-        public object tagRelatedBanner { get; set; }
-        public Videoend videoEnd { get; set; }
-        public bool showOwnerMenu { get; set; }
-        public bool showOwnerThreadCoEditingLink { get; set; }
-        public bool showMymemoryEditingLink { get; set; }
-        public string channelGtmContainerId { get; set; }
-    }
-
-    public class Videoend
-    {
-        public object bannerIn { get; set; }
-        public object overlay { get; set; }
+        public int videoUpperLimit { get; set; }
+        public int audioUpperLimit { get; set; }
     }
 
     public class Player
     {
-        public object initialPlayback { get; set; }
         public Comment1 comment { get; set; }
+        public object initialPlayback { get; set; }
         public int layerMode { get; set; }
     }
 
@@ -475,27 +338,24 @@ namespace UNicoAPI2.APIs.html.video_page.Response
         public bool isDefaultInvisible { get; set; }
     }
 
-    public class Ranking
+    public class Video1
     {
-        public object genre { get; set; }
-        public object[] popularTag { get; set; }
-        public object teiban { get; set; }
-    }
-
-    public class Series
-    {
-        public int id { get; set; }
+        public string id { get; set; }
+        public string contentType { get; set; }
         public string title { get; set; }
         public string description { get; set; }
-        public string thumbnailUrl { get; set; }
-        public Video2 video { get; set; }
-    }
-
-    public class Video2
-    {
-        public Video3 prev { get; set; }
-        public Video3 next { get; set; }
-        public Video3 first { get; set; }
+        public object[] supplements { get; set; }
+        public Count count { get; set; }
+        public int duration { get; set; }
+        public Thumbnail1 thumbnail { get; set; }
+        public string registeredAt { get; set; }
+        public Permission permission { get; set; }
+        public bool hasLyrics { get; set; }
+        public bool isHighRiskVideo { get; set; }
+        public bool isChannelVideo { get; set; }
+        public bool isOwnedByViewer { get; set; }
+        public bool showOwnerMenu { get; set; }
+        public bool isLikedByViewer { get; set; }
     }
 
     public class Count
@@ -506,68 +366,54 @@ namespace UNicoAPI2.APIs.html.video_page.Response
         public int like { get; set; }
     }
 
+    [DataContract]
     public class Thumbnail1
     {
-        public string url { get; set; }
-        public string middleUrl { get; set; }
-        public string largeUrl { get; set; }
-        public string listingUrl { get; set; }
-        public string nHdUrl { get; set; }
-        public object shortUrl { get; set; }
+        [DataMember]
+        public string normal { get; set; }
+        [DataMember]
+        public string middle { get; set; }
+        [DataMember]
+        public string large { get; set; }
+        [DataMember]
+        public string player { get; set; }
+        [DataMember]
+        public string ogp { get; set; }
+        [DataMember(Name = "short")]
+        public string _short { get; set; }
     }
 
-    public class Owner1
+    public class Permission
     {
-        public string ownerType { get; set; }
-        public string type { get; set; }
-        public string visibility { get; set; }
-        public string id { get; set; }
-        public string name { get; set; }
-        public string iconUrl { get; set; }
+        public bool isPrivate { get; set; }
+        public bool isDeleted { get; set; }
+        public bool isAuthenticationRequired { get; set; }
+        public bool isEmbedPlayerAllowed { get; set; }
+        public bool isGiftAllowed { get; set; }
+        public bool isNgForVocacolleApp { get; set; }
+        public Rating rating { get; set; }
     }
 
-    public class Count1
+    public class Rating
     {
-        public int view { get; set; }
-        public int comment { get; set; }
-        public int mylist { get; set; }
-        public int like { get; set; }
+        public bool isAdult { get; set; }
     }
 
-    public class Thumbnail2
+    public class Genre
     {
-        public string url { get; set; }
-        public string middleUrl { get; set; }
-        public string largeUrl { get; set; }
-        public string listingUrl { get; set; }
-        public string nHdUrl { get; set; }
-        public object shortUrl { get; set; }
+        public string key { get; set; }
+        public string label { get; set; }
+        public bool isImmoral { get; set; }
+        public bool isDisabled { get; set; }
+        public bool isNotSet { get; set; }
     }
 
-    public class Owner2
-    {
-        public string ownerType { get; set; }
-        public string type { get; set; }
-        public string visibility { get; set; }
-        public string id { get; set; }
-        public string name { get; set; }
-        public string iconUrl { get; set; }
-    }
-
-    public class System
-    {
-        public string serverTime { get; set; }
-        public bool isPeakTime { get; set; }
-        public bool isStellaAlive { get; set; }
-    }
-
-    public class Tag
+    public class Tags
     {
         public Item1[] items { get; set; }
         public bool hasR18Tag { get; set; }
         public bool isPublishedNicoscript { get; set; }
         public Edit edit { get; set; }
-        public Viewer2 viewer { get; set; }
     }
 
     public class Edit
@@ -577,79 +423,30 @@ namespace UNicoAPI2.APIs.html.video_page.Response
         public string editKey { get; set; }
     }
 
-    public class Viewer2
-    {
-        public bool isEditable { get; set; }
-        public object uneditableReason { get; set; }
-        public string editKey { get; set; }
-    }
-
     public class Item1
     {
         public string name { get; set; }
-        public bool isCategory { get; set; }
-        public bool isCategoryCandidate { get; set; }
-        public bool isNicodicArticleExists { get; set; }
         public bool isLocked { get; set; }
     }
 
-    public class Video3
+    public class Lazy
     {
-        public string id { get; set; }
-        public string contentType { get; set; }
-        public string title { get; set; }
-        public string description { get; set; }
-        public Count2 count { get; set; }
-        public int duration { get; set; }
-        public Thumbnail3 thumbnail { get; set; }
-        public Rating rating { get; set; }
-        public string registeredAt { get; set; }
-        public bool isPrivate { get; set; }
-        public bool isDeleted { get; set; }
-        public bool isNoBanner { get; set; }
-        public bool isAuthenticationRequired { get; set; }
-        public bool isEmbedPlayerAllowed { get; set; }
-        public bool isGiftAllowed { get; set; }
-        public Viewer3 viewer { get; set; }
-        public string watchableUserTypeForPayment { get; set; }
-        public string commentableUserTypeForPayment { get; set; }
-        public bool hasLyrics { get; set; }
-        public bool _9d091f87 { get; set; }
+        public string authKey { get; set; }
     }
 
-    public class Count2
+    public class System
     {
-        public int view { get; set; }
-        public int comment { get; set; }
-        public int mylist { get; set; }
-        public int like { get; set; }
+        public string serverTime { get; set; }
+        public bool isStellaAlive { get; set; }
+        public string channelGtmContainerId { get; set; }
     }
 
-    public class Thumbnail3
+    public class Viewer1
     {
-        public string url { get; set; }
-        public string middleUrl { get; set; }
-        public string largeUrl { get; set; }
-        public string player { get; set; }
-        public string ogp { get; set; }
-        public object _short { get; set; }
-    }
-
-    public class Rating
-    {
-        public bool isAdult { get; set; }
-    }
-
-    public class Viewer3
-    {
-        public bool isOwner { get; set; }
-        public Like like { get; set; }
-    }
-
-    public class Like
-    {
-        public bool isLiked { get; set; }
-        public object count { get; set; }
+        public int id { get; set; }
+        public string nickname { get; set; }
+        public bool isPremium { get; set; }
+        public bool allowSensitiveContents { get; set; }
     }
 
     public class Videoads
@@ -686,40 +483,86 @@ namespace UNicoAPI2.APIs.html.video_page.Response
         public string linearType { get; set; }
         public int adIdx { get; set; }
         public int skipType { get; set; }
-        public int skippableType { get; set; }
         public int pod { get; set; }
     }
 
-    public class Viewer4
+    public class Payment
     {
-        public int id { get; set; }
-        public string nickname { get; set; }
-        public bool isPremium { get; set; }
-        public bool allowSensitiveContents { get; set; }
-        public Existence existence { get; set; }
+        public Ppv ppv { get; set; }
+        public Admission admission { get; set; }
+        public Continuationbenefit continuationBenefit { get; set; }
+        public Premium premium { get; set; }
+        public string watchableUserType { get; set; }
+        public string commentableUserType { get; set; }
+        public string billingType { get; set; }
     }
 
-    public class Existence
+    public class Ppv
     {
-        public int age { get; set; }
-        public object prefecture { get; set; }
-        public string sex { get; set; }
+        public bool isEnabled { get; set; }
+        public bool showPromotion { get; set; }
     }
 
-    public class Waku
+    public class Admission
     {
-        public object information { get; set; }
-        public object[] bgImages { get; set; }
-        public object addContents { get; set; }
-        public object addVideo { get; set; }
-        public object tagRelatedBanner { get; set; }
-        public object tagRelatedMarquee { get; set; }
-        public object pcWatchHeaderCustomBanner { get; set; }
+        public bool isEnabled { get; set; }
+        public bool showPromotion { get; set; }
+    }
+
+    public class Continuationbenefit
+    {
+        public bool isEnabled { get; set; }
+        public bool showPromotion { get; set; }
+    }
+
+    public class Premium
+    {
+        public bool isEnabled { get; set; }
+        public bool showPromotion { get; set; }
+    }
+
+    public class Basevideo
+    {
+        public object baseVideoId { get; set; }
+        public object contentType { get; set; }
+        public object title { get; set; }
+        public object thumbnail { get; set; }
+    }
+
+    public class Metadata1
+    {
+        public Jsonld1 jsonLd { get; set; }
+        public Gtm gtm { get; set; }
+    }
+
+    public class Jsonld1
+    {
+        public Owner owner { get; set; }
+        public Videoobject videoObject { get; set; }
+    }
+
+    public class Owner
+    {
+        public string id { get; set; }
+        public string type { get; set; }
+        public string name { get; set; }
+        public string description { get; set; }
+        public string iconUrl { get; set; }
+    }
+
+    public class Videoobject
+    {
+        public object regionsAllowed { get; set; }
+        public object expiresAt { get; set; }
+    }
+
+    public class Gtm
+    {
+        public object channel { get; set; }
     }
 
     public class Pcweb
     {
         public string prebidAdSlotName { get; set; }
     }
-
 }

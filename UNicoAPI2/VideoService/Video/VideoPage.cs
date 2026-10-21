@@ -60,9 +60,18 @@ namespace UNicoAPI2.VideoService.Video
                             htmlCache.Value = parser.Parse(parser.Parse(flow.GetResult()));
                         }
 
+                        flow.Return(new APIs.nvapi.v4_watch_lazy.Accessor()
+                        {
+                            CookieContainer = context.CookieContainer,
+                            videoId = target.ID,
+                            actionTrackId = htmlCache.Value.data.response.watchV4.data.client.watchTrackId,
+                            keyToken = htmlCache.Value.data.response.watchV4.data.lazy.authKey,
+                        });
+
                         return Converter.VideoPage.DownloadVideoInfo.From(
                             context,
-                            htmlCache);
+                            htmlCache,
+                            new APIs.nvapi.v4_watch_lazy.Parser().Parse(flow.GetResult()));
                     });
                 case DownloadVideoInfoUseAPI.getthumbinfo:
                     return new Session<Response<VideoInfo>>((flow) =>
@@ -107,8 +116,8 @@ namespace UNicoAPI2.VideoService.Video
                 {
                     CookieContainer = context.CookieContainer,
                     videoId = target.ID,
-                    actionTrackId = htmlCache.Value.data.response.client.watchTrackId,
-                    media = htmlCache.Value.data.response.media,
+                    actionTrackId = htmlCache.Value.data.response.watchV4.data.client.watchTrackId,
+                    media = htmlCache.Value.data.response.watchV4.data.media,
                 });
 
                 {
@@ -181,7 +190,7 @@ namespace UNicoAPI2.VideoService.Video
                     htmlCache.Value = parser.Parse(parser.Parse(flow.GetResult()));
                 }
 
-                var postTarget = Array.Find(htmlCache.Value.data.response.comment.nvComment._params.targets, (i) => i.fork == "main");
+                var postTarget = Array.Find(htmlCache.Value.data.response.watchV4.data.comment.nvComment._params.targets, (i) => i.fork == "main");
 
                 if (postKey == null)
                 {
@@ -240,9 +249,9 @@ namespace UNicoAPI2.VideoService.Video
                 flow.Return(new APIs.nvcomment.get.Accessor()
                 {
                     CookieContainer = context.CookieContainer,
-                    ThreadKey = htmlCache.Value.data.response.comment.nvComment.threadKey,
+                    ThreadKey = htmlCache.Value.data.response.watchV4.data.comment.nvComment.threadKey,
                     Target = Array.ConvertAll(
-                        htmlCache.Value.data.response.comment.nvComment._params.targets,
+                        htmlCache.Value.data.response.watchV4.data.comment.nvComment._params.targets,
                         (i) =>
                         {
                             return new APIs.nvcomment.get.Request.Target()

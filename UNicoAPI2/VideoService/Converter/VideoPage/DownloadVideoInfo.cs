@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using UNicoAPI2.VideoService.Video;
 
 namespace UNicoAPI2.VideoService.Converter.VideoPage
@@ -38,7 +39,7 @@ namespace UNicoAPI2.VideoService.Converter.VideoPage
         public static User.User ToUser(Context Context, APIs.html.video_page.Response.Owner Response)
         {
             var user = Context.IDContainer.GetUser(Response?.id);
-            user.Name = Response?.nickname;
+            user.Name = Response?.name;
             user.Icon = new Picture(Response?.iconUrl, Context.CookieContainer);
             return user;
         }
@@ -62,36 +63,31 @@ namespace UNicoAPI2.VideoService.Converter.VideoPage
 
         /*----------------------------------------*/
 
-        public static Response<VideoInfo> From(Context Context, APIs.html.video_page.Response.Rootobject Response)
+        public static Response<VideoInfo> From(Context Context, APIs.html.video_page.Response.Rootobject Response, APIs.nvapi.v4_watch_lazy.Response.Rootobject Metadata)
         {
             var result = new Response<VideoInfo>();
             result.Status = Status.OK;
-            result.Result = Context.IDContainer.GetVideoInfo(Response.data.response.video.id);
+            result.Result = Context.IDContainer.GetVideoInfo(Response.data.response.watchV4.data.video.id);
 
-            result.Result.ComentCounter = Response.data.response.video.count.comment;
-            result.Result.Description = Response.data.response.video.description;
-            result.Result.Length = TimeSpan.FromSeconds(Response.data.response.video.duration);
-            result.Result.MylistCounter = Response.data.response.video.count.mylist;
-            result.Result.PostTime = DateTime.Parse(Response.data.response.video.registeredAt);
-            result.Result.Tags = ToTags(Response.data.response.tag);
-            result.Result.Title = Response.data.response.video.title;
-            result.Result.ViewCounter = Response.data.response.video.count.view;
-            result.Result.LikeCounter = Response.data.response.video.count.like;
-            result.Result.Thumbnail = new Picture(Response.data.response.video.thumbnail.url, Context.CookieContainer);
-            result.Result.User = ToUser(Context, Response.data.response.owner);
+            result.Result.ComentCounter = Response.data.response.watchV4.data.video.count.comment;
+            result.Result.Description = Response.data.response.watchV4.data.video.description;
+            result.Result.Length = TimeSpan.FromSeconds(Response.data.response.watchV4.data.video.duration);
+            result.Result.MylistCounter = Response.data.response.watchV4.data.video.count.mylist;
+            result.Result.PostTime = DateTime.Parse(Response.data.response.watchV4.data.video.registeredAt);
+            result.Result.Tags = ToTags(Response.data.response.watchV4.data.tags);
+            result.Result.Title = Response.data.response.watchV4.data.video.title;
+            result.Result.ViewCounter = Response.data.response.watchV4.data.video.count.view;
+            result.Result.LikeCounter = Response.data.response.watchV4.data.video.count.like;
+            result.Result.Thumbnail = new Picture(Response.data.response.watchV4.data.video.thumbnail.normal, Context.CookieContainer);
+            result.Result.User = ToUser(Context, Response.data.response.watchV4.data.metadata.jsonLd.owner);
 
-            if (Response?.data.response.series != null)
-            {
-                result.Result.Series = Context.IDContainer.GetSeries(Response.data.response.series.id.ToString());
-                result.Result.Series.Title = Response.data.response.series.title;
-                result.Result.First = VideoInfo(Context, Response.data.response.series?.video?.first);
-                result.Result.Next = VideoInfo(Context, Response.data.response.series?.video?.next);
-                result.Result.Prev = VideoInfo(Context, Response.data.response.series?.video?.prev);
-            }
+            result.Result.Series = new Series.Series(Metadata.data.series.id);
+            result.Result.Series.Title = Metadata.data.series.title;
+
             return result;
         }
 
-        public static VideoInfo VideoInfo(Context Context, APIs.html.video_page.Response.Video3 Response)
+        public static VideoInfo VideoInfo(Context Context, APIs.html.video_page.Response.Video1 Response)
         {
             if (Response == null)
             {
@@ -102,11 +98,11 @@ namespace UNicoAPI2.VideoService.Converter.VideoPage
             {
                 Title = Response.title,
                 ID = Response.id,
-                Thumbnail = new Picture(Response.thumbnail.url, Context.CookieContainer),
+                Thumbnail = new Picture(Response.thumbnail.normal, Context.CookieContainer),
             };
         }
 
-        private static Tag[] ToTags(APIs.html.video_page.Response.Tag Response)
+        private static Tag[] ToTags(APIs.html.video_page.Response.Tags Response)
         {
             var result = new Tag[Response.items.Length];
 
